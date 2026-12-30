@@ -1,0 +1,15 @@
+{
+  "name": "layermotion-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080",
+    "build": "python3 scripts/build-standalone.py",
+    "dev": "node scripts/serve-demo.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

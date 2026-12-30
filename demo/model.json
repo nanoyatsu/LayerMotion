@@ -1,0 +1,846 @@
+{
+  "version": 1,
+  "width": 760,
+  "height": 700,
+  "name": "Aster · original demo mascot",
+  "parameters": {
+    "lookX": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "response": 12
+    },
+    "lookY": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "response": 12
+    },
+    "tilt": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "response": 12
+    },
+    "earSwing": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "response": 12
+    },
+    "scarfSwing": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "response": 12
+    },
+    "armWave": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "response": 12
+    },
+    "tug": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "response": 12
+    },
+    "breathe": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "response": 12
+    },
+    "blink": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "response": 12
+    },
+    "smile": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "response": 12
+    },
+    "surprise": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "response": 12
+    }
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "x": 380,
+      "y": 444
+    },
+    {
+      "id": "torso",
+      "x": 0,
+      "y": 0,
+      "bindings": [
+        {
+          "param": "breathe",
+          "target": "scaleX",
+          "amount": 0.018
+        },
+        {
+          "param": "breathe",
+          "target": "scaleY",
+          "amount": 0.026
+        },
+        {
+          "param": "breathe",
+          "target": "y",
+          "amount": -4
+        }
+      ],
+      "parent": "root"
+    },
+    {
+      "id": "leftArm",
+      "x": -134,
+      "y": 24,
+      "image": "assets/arm.png",
+      "rect": {
+        "x": -39,
+        "y": -20,
+        "w": 78,
+        "h": 162
+      },
+      "order": 10,
+      "rotation": 13,
+      "bindings": [
+        {
+          "param": "armWave",
+          "target": "rotation",
+          "amount": 75
+        }
+      ],
+      "parent": "torso"
+    },
+    {
+      "id": "rightArm",
+      "x": 134,
+      "y": 24,
+      "image": "assets/arm.png",
+      "rect": {
+        "x": -39,
+        "y": -20,
+        "w": 78,
+        "h": 162
+      },
+      "order": 11,
+      "rotation": -13,
+      "scaleX": -1,
+      "bindings": [
+        {
+          "param": "lookX",
+          "target": "rotation",
+          "amount": -5
+        }
+      ],
+      "parent": "torso"
+    },
+    {
+      "id": "body",
+      "x": 0,
+      "y": 0,
+      "image": "assets/body.png",
+      "rect": {
+        "x": -175,
+        "y": -40,
+        "w": 350,
+        "h": 248
+      },
+      "order": 20,
+      "hit": {
+        "type": "ellipse",
+        "x": 0,
+        "y": 87,
+        "rx": 142,
+        "ry": 95
+      },
+      "parent": "torso"
+    },
+    {
+      "id": "badge",
+      "x": 89,
+      "y": 76,
+      "image": "assets/badge.png",
+      "rect": {
+        "x": -35,
+        "y": -35,
+        "w": 70,
+        "h": 70
+      },
+      "order": 21,
+      "scaleX": 0.48,
+      "scaleY": 0.48,
+      "rotation": 10,
+      "parent": "torso"
+    },
+    {
+      "id": "scarfTail",
+      "x": 43,
+      "y": -4,
+      "image": "assets/scarfTail.png",
+      "rect": {
+        "x": -48,
+        "y": -12,
+        "w": 96,
+        "h": 220
+      },
+      "order": 23,
+      "rotation": -20,
+      "grid": [
+        8,
+        16
+      ],
+      "bindings": [
+        {
+          "param": "scarfSwing",
+          "target": "rotation",
+          "amount": 15
+        },
+        {
+          "param": "tug",
+          "target": "rotation",
+          "amount": -35
+        }
+      ],
+      "warps": [
+        {
+          "param": "scarfSwing",
+          "dx": 45,
+          "dy": -8,
+          "axis": "v",
+          "start": 0,
+          "end": 1,
+          "power": 1.5
+        },
+        {
+          "param": "tug",
+          "dx": 70,
+          "dy": 10,
+          "axis": "v",
+          "start": 0,
+          "end": 1,
+          "power": 1.2
+        }
+      ],
+      "hit": {
+        "type": "ellipse",
+        "x": 0,
+        "y": 84,
+        "rx": 45,
+        "ry": 88
+      },
+      "parent": "torso"
+    },
+    {
+      "id": "headGroup",
+      "x": 0,
+      "y": -181,
+      "bindings": [
+        {
+          "param": "lookX",
+          "target": "rotation",
+          "amount": 10
+        },
+        {
+          "param": "lookY",
+          "target": "y",
+          "amount": 7
+        },
+        {
+          "param": "lookX",
+          "target": "x",
+          "amount": 12
+        },
+        {
+          "param": "tilt",
+          "target": "rotation",
+          "amount": 15
+        },
+        {
+          "param": "breathe",
+          "target": "y",
+          "amount": -3
+        }
+      ],
+      "parent": "torso"
+    },
+    {
+      "id": "leftEar",
+      "x": -116,
+      "y": -55,
+      "image": "assets/ear.png",
+      "rect": {
+        "x": -49,
+        "y": -127,
+        "w": 98,
+        "h": 164
+      },
+      "order": 25,
+      "rotation": -17,
+      "grid": [
+        7,
+        10
+      ],
+      "bindings": [
+        {
+          "param": "earSwing",
+          "target": "rotation",
+          "amount": 18
+        },
+        {
+          "param": "surprise",
+          "target": "rotation",
+          "amount": -12
+        }
+      ],
+      "warps": [
+        {
+          "param": "earSwing",
+          "dx": 19,
+          "axis": "v",
+          "start": 1,
+          "end": 0,
+          "power": 1.5
+        }
+      ],
+      "parent": "headGroup"
+    },
+    {
+      "id": "rightEar",
+      "x": 116,
+      "y": -55,
+      "image": "assets/ear.png",
+      "rect": {
+        "x": -49,
+        "y": -127,
+        "w": 98,
+        "h": 164
+      },
+      "order": 26,
+      "rotation": 17,
+      "scaleX": -1,
+      "grid": [
+        7,
+        10
+      ],
+      "bindings": [
+        {
+          "param": "earSwing",
+          "target": "rotation",
+          "amount": -18
+        },
+        {
+          "param": "surprise",
+          "target": "rotation",
+          "amount": 12
+        }
+      ],
+      "warps": [
+        {
+          "param": "earSwing",
+          "dx": 19,
+          "axis": "v",
+          "start": 1,
+          "end": 0,
+          "power": 1.5
+        }
+      ],
+      "parent": "headGroup"
+    },
+    {
+      "id": "head",
+      "x": 0,
+      "y": 0,
+      "image": "assets/head.png",
+      "rect": {
+        "x": -168,
+        "y": -122,
+        "w": 336,
+        "h": 269
+      },
+      "order": 30,
+      "hit": {
+        "type": "ellipse",
+        "x": 0,
+        "y": 8,
+        "rx": 154,
+        "ry": 130
+      },
+      "parent": "headGroup"
+    },
+    {
+      "id": "leftEyeGroup",
+      "x": -66,
+      "y": -4,
+      "bindings": [
+        {
+          "param": "blink",
+          "target": "scaleY",
+          "amount": -0.96
+        },
+        {
+          "param": "surprise",
+          "target": "scaleY",
+          "amount": 0.06
+        }
+      ],
+      "parent": "headGroup"
+    },
+    {
+      "id": "leftEye",
+      "x": 0,
+      "y": 0,
+      "image": "assets/eye.png",
+      "rect": {
+        "x": -46,
+        "y": -49,
+        "w": 92,
+        "h": 98
+      },
+      "order": 40,
+      "parent": "leftEyeGroup"
+    },
+    {
+      "id": "leftIris",
+      "x": 0,
+      "y": 0,
+      "image": "assets/iris.png",
+      "rect": {
+        "x": -23,
+        "y": -33,
+        "w": 46,
+        "h": 66
+      },
+      "order": 41,
+      "bindings": [
+        {
+          "param": "lookX",
+          "target": "x",
+          "amount": 13
+        },
+        {
+          "param": "lookY",
+          "target": "y",
+          "amount": 8
+        }
+      ],
+      "parent": "leftEyeGroup"
+    },
+    {
+      "id": "leftBrow",
+      "x": -66,
+      "y": -65,
+      "image": "assets/brow.png",
+      "rect": {
+        "x": -45,
+        "y": -16,
+        "w": 90,
+        "h": 32
+      },
+      "order": 42,
+      "scaleX": 1,
+      "bindings": [
+        {
+          "param": "smile",
+          "target": "y",
+          "amount": -4
+        },
+        {
+          "param": "surprise",
+          "target": "y",
+          "amount": -13
+        },
+        {
+          "param": "lookX",
+          "target": "rotation",
+          "amount": 3
+        }
+      ],
+      "parent": "headGroup"
+    },
+    {
+      "id": "rightEyeGroup",
+      "x": 66,
+      "y": -4,
+      "bindings": [
+        {
+          "param": "blink",
+          "target": "scaleY",
+          "amount": -0.96
+        },
+        {
+          "param": "surprise",
+          "target": "scaleY",
+          "amount": 0.06
+        }
+      ],
+      "parent": "headGroup"
+    },
+    {
+      "id": "rightEye",
+      "x": 0,
+      "y": 0,
+      "image": "assets/eye.png",
+      "rect": {
+        "x": -46,
+        "y": -49,
+        "w": 92,
+        "h": 98
+      },
+      "order": 40,
+      "parent": "rightEyeGroup"
+    },
+    {
+      "id": "rightIris",
+      "x": 0,
+      "y": 0,
+      "image": "assets/iris.png",
+      "rect": {
+        "x": -23,
+        "y": -33,
+        "w": 46,
+        "h": 66
+      },
+      "order": 41,
+      "bindings": [
+        {
+          "param": "lookX",
+          "target": "x",
+          "amount": 13
+        },
+        {
+          "param": "lookY",
+          "target": "y",
+          "amount": 8
+        }
+      ],
+      "parent": "rightEyeGroup"
+    },
+    {
+      "id": "rightBrow",
+      "x": 66,
+      "y": -65,
+      "image": "assets/brow.png",
+      "rect": {
+        "x": -45,
+        "y": -16,
+        "w": 90,
+        "h": 32
+      },
+      "order": 42,
+      "scaleX": -1,
+      "bindings": [
+        {
+          "param": "smile",
+          "target": "y",
+          "amount": -4
+        },
+        {
+          "param": "surprise",
+          "target": "y",
+          "amount": -13
+        },
+        {
+          "param": "lookX",
+          "target": "rotation",
+          "amount": -3
+        }
+      ],
+      "parent": "headGroup"
+    },
+    {
+      "id": "nose",
+      "x": 0,
+      "y": 49,
+      "image": "assets/nose.png",
+      "rect": {
+        "x": -24,
+        "y": -16,
+        "w": 48,
+        "h": 32
+      },
+      "order": 44,
+      "bindings": [
+        {
+          "param": "lookX",
+          "target": "x",
+          "amount": 6
+        }
+      ],
+      "parent": "headGroup"
+    },
+    {
+      "id": "mouth",
+      "x": 0,
+      "y": 68,
+      "image": "assets/mouth.png",
+      "rect": {
+        "x": -43,
+        "y": -8,
+        "w": 86,
+        "h": 37
+      },
+      "order": 45,
+      "bindings": [
+        {
+          "param": "smile",
+          "target": "opacity",
+          "amount": -1
+        },
+        {
+          "param": "lookX",
+          "target": "x",
+          "amount": 5
+        }
+      ],
+      "parent": "headGroup"
+    },
+    {
+      "id": "smileArt",
+      "x": 0,
+      "y": 68,
+      "image": "assets/smile.png",
+      "rect": {
+        "x": -38,
+        "y": -12,
+        "w": 76,
+        "h": 58
+      },
+      "order": 46,
+      "opacity": 0,
+      "bindings": [
+        {
+          "param": "smile",
+          "target": "opacity",
+          "amount": 1
+        },
+        {
+          "param": "lookX",
+          "target": "x",
+          "amount": 5
+        },
+        {
+          "param": "smile",
+          "target": "scaleY",
+          "amount": 0.12
+        }
+      ],
+      "parent": "headGroup"
+    },
+    {
+      "id": "tuft",
+      "x": 0,
+      "y": -77,
+      "image": "assets/tuft.png",
+      "rect": {
+        "x": -101,
+        "y": -87,
+        "w": 202,
+        "h": 122
+      },
+      "order": 50,
+      "grid": [
+        12,
+        7
+      ],
+      "bindings": [
+        {
+          "param": "earSwing",
+          "target": "rotation",
+          "amount": 6
+        }
+      ],
+      "warps": [
+        {
+          "param": "earSwing",
+          "dx": 14,
+          "axis": "v",
+          "start": 1,
+          "end": 0,
+          "power": 1.5
+        }
+      ],
+      "parent": "headGroup"
+    },
+    {
+      "id": "collar",
+      "x": 0,
+      "y": -34,
+      "image": "assets/collar.png",
+      "rect": {
+        "x": -99,
+        "y": -33,
+        "w": 198,
+        "h": 82
+      },
+      "order": 60,
+      "parent": "torso"
+    }
+  ],
+  "springs": [
+    {
+      "source": "lookX",
+      "target": "earSwing",
+      "amount": -0.82,
+      "stiffness": 82,
+      "damping": 9
+    },
+    {
+      "source": "lookX",
+      "target": "scarfSwing",
+      "amount": -0.95,
+      "stiffness": 50,
+      "damping": 8
+    }
+  ],
+  "motions": {
+    "idle": {
+      "duration": 4,
+      "loop": true,
+      "tracks": {
+        "breathe": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      }
+    },
+    "blinkCycle": {
+      "duration": 5.7,
+      "loop": true,
+      "tracks": {
+        "blink": [
+          [
+            0,
+            0
+          ],
+          [
+            2.7,
+            0
+          ],
+          [
+            2.85,
+            1
+          ],
+          [
+            3.02,
+            0
+          ],
+          [
+            5.7,
+            0
+          ]
+        ]
+      }
+    },
+    "greet": {
+      "duration": 2.5,
+      "tracks": {
+        "smile": [
+          [
+            0,
+            0
+          ],
+          [
+            0.25,
+            1
+          ],
+          [
+            2.1,
+            1
+          ],
+          [
+            2.5,
+            0
+          ]
+        ],
+        "armWave": [
+          [
+            0,
+            0
+          ],
+          [
+            0.36,
+            1
+          ],
+          [
+            0.7,
+            0.72
+          ],
+          [
+            1.05,
+            1
+          ],
+          [
+            1.4,
+            0.72
+          ],
+          [
+            1.7,
+            1
+          ],
+          [
+            2.5,
+            0
+          ]
+        ],
+        "surprise": [
+          [
+            0,
+            0
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.8,
+            0
+          ],
+          [
+            2.5,
+            0
+          ]
+        ]
+      }
+    },
+    "blinkOnce": {
+      "duration": 0.45,
+      "tracks": {
+        "blink": [
+          [
+            0,
+            0
+          ],
+          [
+            0.19,
+            1
+          ],
+          [
+            0.45,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}
