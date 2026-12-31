@@ -39,7 +39,7 @@ with sync_playwright() as p:
     page.mouse.move(**pt);page.mouse.down();page.mouse.move(**target,steps=8);page.wait_for_timeout(250)
     tug=page.evaluate('demo.runtime.values.tug');assert tug>.4,tug;page.mouse.up();page.wait_for_timeout(400);assert abs(page.evaluate('demo.runtime.values.tug'))<.05;print('scarf drag/release',tug)
     # Invalid recipe must preserve the last visible runtime.
-    page.locator('details summary').click();text=page.locator('#recipe');old=text.input_value();text.fill('{"version":999}');page.locator('#apply').click();page.wait_for_function('document.querySelector("#status").classList.contains("error")');assert page.evaluate('demo.runtime.drawables.length')==layers
+    page.locator('details').filter(has=page.locator('#recipe')).locator('summary').click();text=page.locator('#recipe');old=text.input_value();text.fill('{"version":999}');page.locator('#apply').click();page.wait_for_function('document.querySelector("#status").classList.contains("error")');assert page.evaluate('demo.runtime.drawables.length')==layers
     # Valid edit and portable export/import through the actual UI.
     config=json.loads(old);config['name']='Roundtrip test';text.fill(json.dumps(config));page.locator('#apply').click();page.wait_for_function('document.querySelector("#modelName").textContent==="Roundtrip test"')
     with page.expect_download() as d:page.locator('#export').click()

@@ -3,3 +3,5 @@
 @media(min-width:761px){#stage{max-height:525px;width:100%}.hero{margin-bottom:20px}.intro h1{font-size:clamp(38px,4.5vw,54px);line-height:1.02}main{padding-top:25px}}
 
 @media(min-width:761px){.stageCard{align-self:start}}
+
+#budgets{min-height:180px;width:100%;box-sizing:border-box;font-family:monospace;padding:10px;border:1px solid #dce8e0;border-radius:12px;background:#f7faf8;color:#243b42;}#budgetInfo{display:block;line-height:1.6;margin-top:6px;overflow-wrap:anywhere;}

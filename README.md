@@ -1,4 +1,4 @@
-# LayerMotion (prototype v0.1.0)
+# LayerMotion (prototype v0.2.0)
 
 A small, dependency-free browser runtime for animating layered 2D illustrations from a JSON recipe. The demo uses original, separately drawn PNG layers. It does **not** read or produce Live2D Cubism files, require Cubism, or claim feature parity.
 
@@ -21,6 +21,8 @@ Requirements: recent Node.js (18+), Python 3 (only build/development). No JavaSc
 ```sh
 npm test                    # deterministic runtime/math/model tests
 npm run build               # dist/LayerMotion.html, fully offline
+# Optional browser budget check: set CHROMIUM_PATH, use Node 22+
+node tests/budget-browser.mjs
 npm run dev                 # open http://127.0.0.1:3000/
 # Or use a static server for the modular source:
 npm run serve               # open http://127.0.0.1:8080/demo/
@@ -71,6 +73,19 @@ requestAnimationFrame(frame);
 5. Review neutral, extremes, transitions and silhouette/occlusion in the browser. Export the recipe and images together. The demo exports single portable JSON for ease of transfer.
 
 Make a character-specific rig with this API rather than a model-specific engine. See the detailed schema in `docs/model-format.md`.
+
+## Resource budgets (v0.2)
+
+The host controls the budgets, not imported model JSON. The demo player includes a **Resource budgets (host settings)** JSON editor; apply it with the recipe or import. Existing version-1 model recipes remain compatible. The default allows 1,024 total nodes (including transform-only groups) and 512 drawable layers. Configure it through the runtime API:
+
+```js
+const runtime = await LayerMotion.create(canvas, model, {
+  limits: { maxNodes: 2048, maxDrawables: 768, maxTextureBytes: 384 * 1024 * 1024 }
+});
+console.log(runtime.getBudgetUsage());
+```
+
+Other configurable defaults: 128 parameters, 64 springs, 200,000 total mesh vertices, 300,000 total triangles, 96 Mi characters of image references, and 256 MiB estimated decoded RGBA texture memory. These are host-chosen guardrails, not graphics API limits or performance guarantees. All loaded drawables (even hidden ones) count toward the worst-case mesh/texture budgets. The runtime reports visible drawables, visible mesh counts and estimated draw calls, including Canvas2D triangles for active warps. The texture estimate counts one width × height × 4 allocation per layer, even reused image paths; actual memory includes canvas, browser, buffers, temporary allocations, and old/new models during reload. A single image is still limited to 16,777,216 decoded pixels and WebGL's device texture-size cap; image references remain limited to 4,000,000 characters each; grids remain 1–32 per axis. Rejected imports preserve the existing model; no layers are silently skipped. Tune settings on target hardware, and do not let untrusted model files choose host limits. No frame-rate guarantee or hostile-file sandbox is implied.
 
 ## Prototype scope and limitations
 

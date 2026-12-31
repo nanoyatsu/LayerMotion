@@ -15,3 +15,9 @@ The actual standalone HTML loaded in Chrome. The cloud browser's WebGL context r
 - Real WebGL draw and mobile touch/layout have not yet been verified. Desktop screenshots and on-screen QA used Canvas2D, not WebGL. Optional `tests/browser_test.py` is a reproducible acceptance test for an environment with Chromium/Playwright; it was not completed on this cloud because Chromium binary/dependency download was unavailable.
 
 The original character art is deliberately simple to exercise layer transforms; it is not a benchmark for production anime portrait quality. The code and assets are prototype review materials. This record describes observed behavior, not a general compatibility guarantee.
+
+## v0.2 resource budget verification
+
+- 19 Node unit tests passed, including 600 and 1,200 nodes, a 12,000-node host-configured deep parent chain, cycle/missing parent handling, all-loaded mesh/texture/encoded-image budgets, and rollback/disposal behavior.
+- `tests/budget-browser.mjs` uses Node 22+ and local Chromium via CDP (set `CHROMIUM_PATH`). Tested the actual standalone HTML in desktop headless Chrome, WebGL with ANGLE/SwiftShader and forced Canvas2D. Original 24-node / 19-layer demo loaded; a synthetic 320-node model with 300 visible 4×4 PNGs rendered non-transparent pixels with no reported WebGL error. A 1,120-node model was rejected at default 1,024 and accepted with a host override. Low node/texture budgets rejected the replacement while preserving the active runtime, on both backends.
+- This is a correctness test, not a production FPS benchmark, mobile hardware validation, or proof of memory capacity for large real art. Actual memory includes browser/GPU overhead. Device size limits and normal image restrictions still apply.

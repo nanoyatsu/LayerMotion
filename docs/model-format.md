@@ -48,3 +48,10 @@ All nodes have unique `id`, optional `parent`, `x`,`y` (pivot position, default 
 ## AI instructions for a new character
 
 Supply the reference design, named transparent part files, scene dimensions, exact pivots and occlusion diagram. Ask the agent to produce the JSON plus PNGs, then validate the recipe with the runtime, inspect neutral and every parameter endpoint before testing combined pose. Keep the game logic separate (on tap/drag, drive bounded parameters and motions). A JSON-only model can be imported with matching PNGs; portable export embeds the PNG blobs in JSON. Do not put scripts, user identities, access tokens, absolute computer paths or unsupported links in recipes.
+
+
+## Host resource policy
+
+Model version 1 is unchanged. Host JavaScript may supply `limits` to `LayerMotion.create(canvas, model, {limits})`, or pass overrides as the second argument to `validateModel(model, limits)` / `new Animator(model, limits)`. Omitted keys use `DEFAULT_LIMITS`. All values must be positive safe integers. Unknown keys are rejected. The recipe cannot raise this budget by including its own `limits` key.
+
+`getBudgetUsage()` reports total and visible layer/mesh counts, decoded RGBA texture estimate and estimated visible draw calls, plus the effective limit values. The loader checks total mesh and drawable counts before allocating render resources, then accumulates texture bytes during image load and disposes a failed new runtime. This estimate is per loaded layer, not measured VRAM. See README for defaults and remaining per-image restrictions.

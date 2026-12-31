@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {Animator,validateModel,affine,multiply,transform,inverse,sampleTrack,makeGrid,warpPoint,triangleMatrix} from '../src/engine.js';
+import {Animator,validateModel,affine,multiply,transform,inverse,sampleTrack,makeGrid,warpPoint,triangleMatrix,DEFAULT_LIMITS,resolveLimits,LayerMotion,CanvasLayerMotion} from '../src/engine.js';
 const model=()=>JSON.parse(fs.readFileSync(new URL('../demo/model.json',import.meta.url),'utf8'));
 const near=(a,b,e=1e-6)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);
 test('demo model validates, unique ids and independent image layers',()=>{const c=validateModel(model());assert.equal(c.version,1);assert.ok(c.nodes.filter(n=>n.image).length>=15);});
@@ -19,3 +19,50 @@ test('ellipse hit test uses actual parent transforms and draw order',()=>{const 
 test('reset recovers base state and clamps spring',()=>{const a=new Animator(model());a.setParameter('tug',1);a.play('greet');a.update(.05);a.reset();assert.deepEqual(a.state().motions,[]);assert.equal(a.getParameter('tug'),0);});
 
 test('Canvas2D triangles share renderer coordinate mapping',()=>{const s=[5,8,15,8,5,18],d=[40,25,60,30,42,65],m=triangleMatrix(s,d);for(let i=0;i<6;i+=2){const p=transform(m,s[i],s[i+1]);near(p[0],d[i]);near(p[1],d[i+1]);}});
+
+const many=(n,makeNode=i=>({id:`node${i}`}))=>({version:1,width:128,height:128,nodes:Array.from({length:n},(_,i)=>makeNode(i)),parameters:{},springs:[],motions:{}});
+test('default accepts more than 256 nodes; host override controls cap, model cannot override it',()=>{
+  assert.equal(validateModel(many(600)).nodes.length,600);
+  assert.throws(()=>validateModel(many(DEFAULT_LIMITS.maxNodes+1)),/maxNodes/);
+  assert.equal(validateModel(many(1200),{maxNodes:1200}).nodes.length,1200);
+  assert.throws(()=>validateModel({...many(11),limits:{maxNodes:999}},{maxNodes:10}),/maxNodes/);
+  for(const limits of [{maxNodes:0},{maxNodes:Infinity},{maxNodes:3.5},{unknown:1}])assert.throws(()=>resolveLimits(limits),/resource limit/i);
+});
+test('deep unordered parent graphs resolve without recursive stack growth',()=>{
+  const c=many(12000,i=>({id:`node${i}`,x:1,...(i===11999?{}:{parent:`node${i+1}`})}));
+  const a=new Animator(c,{maxNodes:12000});
+  assert.equal(a.matrices.get('node0')[4],12000);
+  c.nodes.at(-1).parent='node0';assert.throws(()=>validateModel(c,{maxNodes:12000}),/cycle/);
+});
+const layers=(n,grid=[1,1])=>many(n,i=>({id:`node${i}`,image:'demo.png',rect:{x:0,y:0,w:8,h:8},grid,opacity:i%2}));
+test('total (not just visible) drawable, mesh and encoded image budgets are checked',()=>{
+  const c=layers(300,[2,3]);assert.equal(validateModel(c).nodes.length,300);
+  const a=new Animator(c);const u=a.getBudgetUsage();
+  assert.equal(u.drawables,300);assert.equal(u.visibleDrawables,150);
+  assert.equal(u.meshVertices,3600);assert.equal(u.meshTriangles,3600);
+  assert.equal(u.visibleMeshTriangles,1800);assert.equal(u.estimatedDrawCalls,150);
+  assert.throws(()=>validateModel(c,{maxDrawables:299}),/maxDrawables/);
+  assert.throws(()=>validateModel(c,{maxMeshVertices:3599}),/maxMeshVertices/);
+  assert.throws(()=>validateModel(c,{maxMeshTriangles:3599}),/maxMeshTriangles/);
+  assert.throws(()=>validateModel(c,{maxEncodedAssetChars:100}),/maxEncodedAssetChars/);
+  assert.throws(()=>validateModel(layers(1,[33,1])),/grid/);
+});
+test('texture accounting uses decoded RGBA per allocation; rejects before increasing total',()=>{
+  const a=new Animator(layers(2),{maxTextureBytes:512});
+  a.reserveTexture(8,8,'a');a.reserveTexture(8,8,'b');
+  assert.equal(a.getBudgetUsage().textureBytes,512);
+  assert.throws(()=>a.reserveTexture(1,1,'c'),/maxTextureBytes/);
+  assert.equal(a.getBudgetUsage().textureBytes,512);
+  assert.throws(()=>a.reserveTexture(9,1,'d',8),/Texture too large/);
+});
+test('Canvas2D load enforces texture budget and disposes partial runtime on rejection',async()=>{
+  const original=globalThis.Image;
+  globalThis.Image=class {width=8;height=8;set src(_){queueMicrotask(()=>this.onload());}};
+  try{
+    const canvas={getContext:()=>({})};
+    const a=await LayerMotion.create(canvas,layers(2),{backend:'canvas2d',limits:{maxTextureBytes:512}});
+    assert.equal(a.getBudgetUsage().textureBytes,512);
+    a.dispose();assert.equal(a.getBudgetUsage().textureBytes,0);
+    await assert.rejects(LayerMotion.create(canvas,layers(3),{backend:'canvas2d',limits:{maxTextureBytes:512}}),/maxTextureBytes/);
+  }finally{globalThis.Image=original;}
+});
